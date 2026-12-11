@@ -1,72 +1,242 @@
-body {
-  background: #d9d9d9;
-  font-family: "Times New Roman", serif;
-  font-size: 13px;
-  color: #777777;
-}
-
-.page {
-  background: #eeeeee;
-  border: 3px double #999999;
-}
-
-.bandeau {
-  background: #ff6600;
-  padding: 20px;
-  text-align: center;
-}
-
-.gros-titre {
-  font-family: "Comic Sans MS", cursive;
-  font-size: 30px;
-  color: #ffcc00;
-}
-
-.sous-titre {
-  font-size: 11px;
-  color: #ffe0c0;
-  font-style: italic;
-}
-
-.colonne-gauche {
-  vertical-align: top;
-  background: #cccccc;
-  padding: 10px;
-}
-
-.menu-titre {
-  font-weight: bold;
-  text-decoration: underline;
-}
-
-.colonne-droite {
-  vertical-align: top;
-  padding: 10px 20px;
-  text-align: justify;
-}
-
-.titre {
+ :root {
+  color-scheme: light;
+  --ink: #1c1c1c;
+  --paper: #fcfcfc;
+  --accent: #e88121;
+  --accent-soft: #fff2e6;
+  --rule: #ded8d2;
+  font-family: "Manjari", Arial, sans-serif;
   font-size: 16px;
-  font-weight: bold;
-  color: #ff6600;
-  margin-top: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper);
 }
 
-.petit {
-  font-size: 10px;
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--paper);
+  color: var(--ink);
 }
 
 a {
-  color: #999999;
+  color: var(--ink);
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 3px;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.site-header,
+main,
+.site-footer {
+  width: min(100% - 32px, 760px);
+  margin-inline: auto;
+}
+
+.site-header {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 2px solid var(--accent);
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 700;
   text-decoration: none;
 }
 
-a:focus {
-  outline: none;
+.header-link,
+.practical-link {
+  display: inline-block;
+  padding: 8px 12px;
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  font-weight: 700;
+  text-decoration: none;
 }
 
-.pied {
-  font-size: 10px;
-  text-align: center;
-  padding: 5px;
+.header-link:hover,
+.practical-link:hover {
+  background: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--ink);
+}
+
+.intro {
+  padding: 20px 0 12px;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0;
+  font-size: clamp(2rem, 8vw, 2.75rem);
+  line-height: 1.1;
+}
+
+h2 {
+  margin-bottom: 12px;
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  line-height: 1.2;
+}
+
+.eyebrow {
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+
+.section-card {
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  background: var(--accent-soft);
+  padding: 16px;
+}
+
+.section-heading h2 {
+  margin-bottom: 12px;
+}
+
+.hours-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hours-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.hours-list strong {
+  white-space: nowrap;
+}
+
+.closed-days {
+  margin: 8px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+}
+
+.content-section {
+  padding: 40px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.price-list {
+  margin: 0;
+}
+
+.price-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.price-item dt {
+  font-weight: 700;
+}
+
+.price-item dd {
+  margin: 0;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.price-highlight {
+  margin-inline: -12px;
+  padding-inline: 12px;
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  background: var(--accent-soft);
+}
+
+.section-note {
+  margin: 16px 0 0;
+}
+
+.workshop p:last-child,
+.location p:last-of-type {
+  margin-bottom: 0;
+}
+
+address {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin: 16px 0;
+  font-style: normal;
+  overflow-wrap: anywhere;
+}
+
+.practical-link {
+  margin-top: 8px;
+}
+
+.site-footer {
+  padding: 24px 0;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+@media (min-width: 600px) {
+  .site-header,
+  main,
+  .site-footer {
+    width: min(100% - 48px, 760px);
+  }
+
+  .intro {
+    padding-top: 28px;
+  }
+
+  .section-card {
+    padding: 24px;
+  }
+
+  .hours-list {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
